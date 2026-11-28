@@ -24942,6 +24942,10 @@ PrefabInstance:
       propertyPath: RunAction
       value: 
       objectReference: {fileID: -5290355085487116986, guid: ce40093d0a8493147b7e4f88c899b09f, type: 3}
+    - target: {fileID: 3237870357853340737, guid: 0b29d41089b94e043b272fa4d64e8b6c, type: 3}
+      propertyPath: CrouchAction
+      value: 
+      objectReference: {fileID: 4384705770720244811, guid: ce40093d0a8493147b7e4f88c899b09f, type: 3}
     - target: {fileID: 3444719704361544511, guid: 0b29d41089b94e043b272fa4d64e8b6c, type: 3}
       propertyPath: UI
       value: 

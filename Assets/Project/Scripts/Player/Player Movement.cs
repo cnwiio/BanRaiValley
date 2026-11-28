@@ -1,4 +1,7 @@
+using System;
 using Unity.Cinemachine;
+using Unity.Mathematics;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class PlayerMovement : MonoBehaviour
@@ -21,6 +24,8 @@ public class PlayerMovement : MonoBehaviour
     private Transform _camTransform;
     private Vector3 CamForwardDirection;
     private Vector3 CamRightDirection;
+
+    private float _initialCharHeight;
 
     #region Handle Input
 
@@ -55,12 +60,14 @@ public class PlayerMovement : MonoBehaviour
         // cached
         _camTransform = PlayerCam.transform;
         Head.rotation = _camTransform.rotation;
+        _initialCharHeight = characterController.height;
     }
 
     private void Update()
     {
         HandleVerticalMovement();
         HandleHorizontalMovement();
+        UpdateCrouch();
         CalculateRotation();
         ApplyMovement();
     }
@@ -75,7 +82,12 @@ public class PlayerMovement : MonoBehaviour
     {
         movementInput = InputReader.MovementInput;
         horizontalDirection = ((CamForwardDirection * movementInput.y) + (CamRightDirection * movementInput.x)).normalized;
-        if (InputReader.IsRunPressed)
+
+        if (InputReader.IsCrouchPressed)
+        {
+            horizontalMovement = horizontalDirection * Data.CrouchSpeed;
+        }
+        else if (InputReader.IsRunPressed)
         {
             horizontalMovement = horizontalDirection * Data.RunSpeed;
         }
@@ -115,6 +127,22 @@ public class PlayerMovement : MonoBehaviour
     }
     #endregion
 
+    #region HandleCrouchState
+
+    private void UpdateCrouch()
+    {
+        if (InputReader.IsCrouchPressed)
+        {
+            characterController.height = Data.CrouchHeight;
+        }
+        else if(!InputReader.IsCrouchPressed && characterController.height < _initialCharHeight)
+        {
+            characterController.height = Mathf.Lerp(characterController.height, _initialCharHeight, 0.25f);
+        }
+    }
+
+    #endregion
+    
     void CalculateRotation()
     {
         CamForwardDirection = _camTransform.forward;
