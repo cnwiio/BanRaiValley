@@ -4,6 +4,7 @@ using UnityEngine;
 public class PlayerMovementData : ScriptableObject
 {
     public float Speed;
+    public float RunSpeed;
     [Tooltip("Jump height in meters")]
     public float JumpHeight;
     [Tooltip("How much force that make player stick to ground")]

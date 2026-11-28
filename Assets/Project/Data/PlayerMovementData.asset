@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: PlayerMovementData
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovementData
   Speed: 6
+  RunSpeed: 10
   JumpHeight: 5
   GroundSnapForce: -0.5
   GravityMultiplyer: 4

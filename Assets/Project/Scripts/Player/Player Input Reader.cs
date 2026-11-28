@@ -6,12 +6,14 @@ public class PlayerInputReader : MonoBehaviour
 {
     // return value
     public Vector2 MovementInput { get; private set;  }
+    public bool IsRunPressed { get; private set; }
 
     [SerializeField] private InputActionReference DebugAction;
     
     
     [Header("Input Action Reference")]
     [SerializeField] private InputActionReference MoveAction;
+    [SerializeField] private InputActionReference RunAction;
     [SerializeField] private InputActionReference JumpAction;
     [SerializeField] private InputActionReference InventoryToggleAction_PlayerMap;
     [SerializeField] private InputActionReference InventoryToggleAction_UIMap;
@@ -33,6 +35,9 @@ public class PlayerInputReader : MonoBehaviour
         MoveAction.action.performed += OnMove;
         MoveAction.action.canceled += OnStopMove;
 
+        RunAction.action.performed += OnRun;
+        RunAction.action.canceled += OnStopRun;
+            
         JumpAction.action.performed += OnJump;
 
         InventoryToggleAction_PlayerMap.action.performed += OnInventoryToggle;
@@ -63,6 +68,9 @@ public class PlayerInputReader : MonoBehaviour
         
         MoveAction.action.performed -= OnMove;
         MoveAction.action.canceled -= OnStopMove;
+
+        RunAction.action.performed -= OnRun;
+        RunAction.action.canceled -= OnStopRun;
 
         JumpAction.action.performed -= OnJump;
 
@@ -113,6 +121,18 @@ public class PlayerInputReader : MonoBehaviour
     private void OnStopMove(InputAction.CallbackContext ctx)
     {
         MovementInput = Vector2.zero;
+    }
+
+    private void OnRun(InputAction.CallbackContext ctx)
+    {
+        if (!IsRunPressed)
+            IsRunPressed = true;
+    }
+
+    private void OnStopRun(InputAction.CallbackContext ctx)
+    {
+        if (IsRunPressed)
+            IsRunPressed = false;
     }
 
     private void OnJump(InputAction.CallbackContext ctx)

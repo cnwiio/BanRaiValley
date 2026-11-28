@@ -75,7 +75,14 @@ public class PlayerMovement : MonoBehaviour
     {
         movementInput = InputReader.MovementInput;
         horizontalDirection = ((CamForwardDirection * movementInput.y) + (CamRightDirection * movementInput.x)).normalized;
-        horizontalMovement = horizontalDirection * Data.Speed;
+        if (InputReader.IsRunPressed)
+        {
+            horizontalMovement = horizontalDirection * Data.RunSpeed;
+        }
+        else
+        {
+            horizontalMovement = horizontalDirection * Data.Speed;
+        }
     }
 
     void HandleVerticalMovement()
