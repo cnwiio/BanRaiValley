@@ -8,6 +8,7 @@ public class PlayerInputReader : MonoBehaviour
     public Vector2 MovementInput { get; private set; }
     public bool IsRunPressed { get; private set; }
     public bool IsCrouchPressed { get; private set; }
+    // public bool IsPrimaryActionPressed {get}
 
     [SerializeField] private InputActionReference DebugAction;
 
@@ -53,7 +54,8 @@ public class PlayerInputReader : MonoBehaviour
 
         HotbarScrollAction.action.performed += OnHotBarScroll;
 
-        PrimaryAction.action.performed += OnPrimaryAction;
+        PrimaryAction.action.performed += OnPrimaryActionStart;
+        PrimaryAction.action.canceled += OnPrimaryActionStop;
 
         SecondaryAction.action.performed += OnSecondaryAction;
 
@@ -90,7 +92,8 @@ public class PlayerInputReader : MonoBehaviour
 
         HotbarScrollAction.action.performed -= OnHotBarScroll;
 
-        PrimaryAction.action.performed -= OnPrimaryAction;
+        PrimaryAction.action.performed -= OnPrimaryActionStart;
+        PrimaryAction.action.canceled -= OnPrimaryActionStop;
 
         SecondaryAction.action.performed -= OnSecondaryAction;
 
@@ -166,9 +169,14 @@ public class PlayerInputReader : MonoBehaviour
             IsCrouchPressed = false;
     }
 
-private void OnPrimaryAction(InputAction.CallbackContext ctx)
+    private void OnPrimaryActionStart(InputAction.CallbackContext ctx)
     {
-        EventBus<OnPrimaryActionEvent>.Raise(new OnPrimaryActionEvent() { });
+        EventBus<OnPrimaryActionStartEvent>.Raise(new OnPrimaryActionStartEvent() { });
+    }
+
+    private void OnPrimaryActionStop(InputAction.CallbackContext ctx)
+    {
+        EventBus<OnPrimaryActionStopEvent>.Raise(new OnPrimaryActionStopEvent());
     }
 
     private void OnSecondaryAction(InputAction.CallbackContext ctx)

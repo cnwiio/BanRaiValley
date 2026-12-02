@@ -93,7 +93,8 @@ public struct ChangeActionMap : IEvent
 {
     public ActionMapType MapType;
 }
-public struct OnPrimaryActionEvent : IEvent { }
+public struct OnPrimaryActionStartEvent : IEvent { }
+public struct OnPrimaryActionStopEvent : IEvent { }
 public struct OnSecondaryActionEvent : IEvent { }
 public struct OnInteractActionEvent : IEvent { }
 public struct OnUIInteractActionEvent : IEvent { }

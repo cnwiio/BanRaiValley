@@ -36,7 +36,7 @@ public class AIBrain : MonoBehaviour, IPoolable
     private const float MOVE_THRESHOLD = 1.5f;
     private const float HITBOX_LIFESPAN = 0.2f;
 
-    private readonly WaitForSeconds chaseWaitInterval = new WaitForSeconds(0.25f);
+    private readonly WaitForSeconds chaseWaitInterval = new WaitForSeconds(0.25f);      
     private WaitForSeconds stunTime;
     private readonly WaitForSeconds deSpawnTime = new WaitForSeconds(3);
     private Coroutine chaseCoroutine;

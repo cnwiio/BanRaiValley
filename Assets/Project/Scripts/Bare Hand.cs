@@ -15,15 +15,15 @@ public class BareHand : MonoBehaviour, IPoolable
 
     private void OnEnable()
     {
-        EventBus<OnPrimaryActionEvent>.Subscribe(OnPrimaryAction);
+        EventBus<OnPrimaryActionStartEvent>.Subscribe(OnPrimaryAction);
     }   
 
     private void OnDisable()
     {
-        EventBus<OnPrimaryActionEvent>.Unsubscribe(OnPrimaryAction);
+        EventBus<OnPrimaryActionStartEvent>.Unsubscribe(OnPrimaryAction);
     }
 
-    private void OnPrimaryAction(OnPrimaryActionEvent evt)
+    private void OnPrimaryAction(OnPrimaryActionStartEvent evt)
     {
         combo.TryAttack();
     }

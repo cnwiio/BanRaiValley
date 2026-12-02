@@ -53,17 +53,17 @@ public abstract class FarmingToolBase : MonoBehaviour
 
     protected virtual void OnEnable()
     {
-        EventBus<OnPrimaryActionEvent>.Subscribe(HandlePrimaryAction);
+        EventBus<OnPrimaryActionStartEvent>.Subscribe(HandlePrimaryAction);
         EventBus<OnSecondaryActionEvent>.Subscribe(HandleSecondaryAction);
     }
 
     protected virtual void OnDisable()
     {
-        EventBus<OnPrimaryActionEvent>.Unsubscribe(HandlePrimaryAction);
+        EventBus<OnPrimaryActionStartEvent>.Unsubscribe(HandlePrimaryAction);
         EventBus<OnSecondaryActionEvent>.Unsubscribe(HandleSecondaryAction);
     }
 
-    private void HandlePrimaryAction(OnPrimaryActionEvent evt) => PrimaryAction();
+    private void HandlePrimaryAction(OnPrimaryActionStartEvent evt) => PrimaryAction();
     private void HandleSecondaryAction(OnSecondaryActionEvent evt) => SecondaryAction();
 
     protected abstract void PrimaryAction();

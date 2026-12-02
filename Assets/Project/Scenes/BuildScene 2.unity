@@ -20315,6 +20315,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7762035644728615176, guid: b3acce19ab968ee43aa0d264a5e2a7ee, type: 3}
+      propertyPath: 'itemToSpawn.Array.data[0]'
+      value: 
+      objectReference: {fileID: 11400000, guid: f9d961e05ee54184984c70683bde2efb, type: 2}
     - target: {fileID: 8886397771843674010, guid: b3acce19ab968ee43aa0d264a5e2a7ee, type: 3}
       propertyPath: m_Name
       value: Inventory and Hotbar
@@ -24994,6 +24998,10 @@ PrefabInstance:
       propertyPath: textUI
       value: 
       objectReference: {fileID: 316027780}
+    - target: {fileID: 5518632834441925289, guid: 0b29d41089b94e043b272fa4d64e8b6c, type: 3}
+      propertyPath: m_StepOffset
+      value: 0.4
+      objectReference: {fileID: 0}
     - target: {fileID: 8128742679925487322, guid: 0b29d41089b94e043b272fa4d64e8b6c, type: 3}
       propertyPath: m_Name
       value: Player

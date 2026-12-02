@@ -1,3 +1,5 @@
+using System.Collections;
+using System.Collections.Generic;
 using Lean.Pool;
 using UnityEngine;
 
@@ -22,7 +24,7 @@ public class SeedBag : FarmingToolBase, IPoolable
         set
         {
             if (_currentState == value) return;
-
+    
             // on exit state
             if (_currentState == SeedBagState.Farm)
             {
@@ -35,27 +37,50 @@ public class SeedBag : FarmingToolBase, IPoolable
                 EventBus<OnStartPlantingEvent>.Raise(new OnStartPlantingEvent());
             }
             _currentState = value;
+            // Debug.Log(_currentState);
         }
     }
     
     private const int SEED_BAG_RANGE = 10;
     private Vector3 _plantingPos;
     private GameObject plantPrefab;
+    
+    private bool isHoldingPrimary = false;
+    private Coroutine primaryCoroutine;
+
 
     #region Event Handles
     protected override void OnEnable()
     {
-        base.OnEnable();
+        EventBus<OnPrimaryActionStartEvent>.Subscribe(OnPrimaryActionStart);
+        EventBus<OnPrimaryActionStopEvent>.Subscribe(OnPrimaryActionStop);
         EventBus<ChangeActionMap>.Subscribe(OnChangeActionMap);
     }
 
     protected override void OnDisable()
     {
-        base.OnDisable();
+        EventBus<OnPrimaryActionStartEvent>.Unsubscribe(OnPrimaryActionStart);
+        EventBus<OnPrimaryActionStopEvent>.Unsubscribe(OnPrimaryActionStop);
         EventBus<ChangeActionMap>.Unsubscribe(OnChangeActionMap);
         
         EndPreviewNow();
         CurrentState = SeedBagState.Farm;
+    }
+
+    private void OnPrimaryActionStart(OnPrimaryActionStartEvent evt)
+    {
+        if (!isHoldingPrimary)
+        {
+            isHoldingPrimary = true;
+        }
+    }
+
+    private void OnPrimaryActionStop(OnPrimaryActionStopEvent evt)
+    {
+        if (isHoldingPrimary)
+        {
+            isHoldingPrimary = false;
+        }
     }
     
     void OnChangeActionMap(ChangeActionMap evt)
@@ -72,13 +97,17 @@ public class SeedBag : FarmingToolBase, IPoolable
     #endregion
     private void StartPlanting()
     {
-        CurrentState = SeedBagState.Planting;
-        seedBagAnimator.SetTrigger("Sowing");
+        if (CurrentState != SeedBagState.Planting)
+        {
+            CurrentState = SeedBagState.Planting;
+            // seedBagAnimator.SetTrigger("Sowing");
+            Planting();
+        }
     }
 
-    public void OnPlantingAnimationFinished()
+    public void Planting()
     {
-        if (_currentState != SeedBagState.Planting) return;
+        if (CurrentState != SeedBagState.Planting) return;
         if (grid.TryPlanting(_plantingPos, out var cellPos))
         {
             EventBus<OnPlantingEvent>.Raise(new OnPlantingEvent() 
@@ -96,14 +125,14 @@ public class SeedBag : FarmingToolBase, IPoolable
             };
             EventBus<PreviewingEvent>.Raise(new PreviewingEvent() { PreviewTileData = _cachedPreviewData, YRotation = 0 });
         }
-
+        
         CurrentState = SeedBagState.Farm;
     }
     
     protected override void PrimaryAction()
     {
         if (!TryGetGrid()) return;
-
+        
         if (grid.IsPlantable(_hit.point, out var cellWorldPos))
         {
             _plantingPos = cellWorldPos;
@@ -118,6 +147,15 @@ public class SeedBag : FarmingToolBase, IPoolable
     
     void Update()
     {
+        if (isHoldingPrimary)
+        {
+            if (_plantingPos != _lastCellWorldPos)
+            {
+                if (CurrentState == SeedBagState.Farm)
+                    PrimaryAction();
+            }
+        }
+        
         if (CurrentState != SeedBagState.Farm) return;
         if (!TryGetGrid()) return;
 
